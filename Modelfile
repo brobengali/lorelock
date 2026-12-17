@@ -1,0 +1,5 @@
+FROM ./lorelock-4b-q4_k_m.gguf
+
+PARAMETER temperature 0.0
+PARAMETER num_predict 220
+PARAMETER num_ctx 4096

@@ -1,0 +1,16 @@
+# Large model weights & archives (hosted on Hugging Face & Kaggle)
+*.gguf
+*.safetensors
+*.tgz
+*.zip
+weights/
+archive/
+release/kaggle_staging/
+
+# Python & environment artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log

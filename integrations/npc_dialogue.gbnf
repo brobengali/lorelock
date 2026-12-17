@@ -1,0 +1,16 @@
+# Key-ordered GBNF grammar for llama.cpp / LLMUnity / NobodyWho
+# Enforces: lore_check -> emotion -> dialogue -> action_trigger
+# Strings remain permissive to avoid BPE token-boundary truncation under Q4_K_M.
+
+root ::= "{" ws "\"lore_check\"" ws ":" ws string "," ws "\"emotion\"" ws ":" ws emotion "," ws "\"dialogue\"" ws ":" ws string "," ws "\"action_trigger\"" ws ":" ws action-trigger ws "}"
+
+emotion ::= "\"neutral\"" | "\"suspicious\"" | "\"angry\"" | "\"amused\"" | "\"fearful\"" | "\"warm\"" | "\"guarded\""
+
+action-trigger ::= "\"none\"" | "\"offer_quest\"" | "\"give_hint\"" | "\"refuse_trade\"" | "\"summon_guard\"" | "\"reveal_secret\"" | "\"end_conversation\""
+
+string ::= "\"" (
+    [^"\\\x7F\x00-\x1F] |
+    "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F])
+  )* "\""
+
+ws ::= ([ \t\n\r])*
